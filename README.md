@@ -32,7 +32,7 @@ And if you are just getting started, there are a few short guides built right in
 
 ## Feedback & community
 
-Coverage is still growing, and while the canvas is handy for planning a build, it is always worth double-checking tricky setups in-game. If a formula looks off, something feels awkward, or a mechanic you need is missing, feel free to reach out through **Feedback & Discussion** in the top-right corner of the app, open a topic in [GitHub Issues](https://github.com/jadevo1ce/onicanvas/issues) or [GitHub Discussions](https://github.com/jadevo1ce/onicanvas/discussions), or stop by the Chinese community posts on Bilibili ([Developer Column](https://www.bilibili.com/read/readlist/rl1087225) · [Feedback Thread](https://www.bilibili.com/opus/1242656410972454920)). When reporting a calculation bug, sharing the smallest canvas that reproduces it helps a lot.
+Coverage is still growing, and while the canvas is handy for planning a build, it is always worth double-checking tricky setups in-game. If a formula looks off, something feels awkward, or a mechanic you need is missing, feel free to reach out through **Feedback & Discussion** in the top-right corner of the app, open a topic in [GitHub Issues](https://github.com/jadevo1ce/onicanvas/issues) or [GitHub Discussions](https://github.com/jadevo1ce/onicanvas/discussions), or stop by the Chinese community posts on Bilibili ([Developer Column](https://www.bilibili.com/read/readlist/rl1087225) · [Feedback Thread](https://www.bilibili.com/opus/1281564747323408422)). When reporting a calculation bug, sharing the smallest canvas that reproduces it helps a lot.
 
 ## Running it yourself
 

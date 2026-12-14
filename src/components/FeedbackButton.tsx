@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { GITHUB_ISSUES_URL, GITHUB_REPO_URL } from '../externalLinks';
 import { GitHubIcon } from './GitHubIcon';
 
-const BILIBILI_FEEDBACK_URL = 'https://www.bilibili.com/opus/1242656410972454920';
+const BILIBILI_FEEDBACK_URL = 'https://www.bilibili.com/opus/1281564747323408422';
 
 const FeedbackIcon = ({ size = 18 }: { size?: number }) => (
   <svg viewBox="0 0 20 20" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>

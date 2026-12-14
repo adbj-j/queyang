@@ -32,7 +32,7 @@
 
 ## 反馈与交流
 
-画布的机制覆盖还在持续补全，算出的结果适合用来辅助规划，最终还是建议以游戏内实测为准。如果你在使用时发现某条公式算得不对、某个交互不够顺手，或者希望加入新的计算场景，随时可以点网站右上角的「反馈与交流」，也可以到 [GitHub Issues](https://github.com/jadevo1ce/onicanvas/issues)、[GitHub Discussions](https://github.com/jadevo1ce/onicanvas/discussions)，或者去 B 站的[开发者专栏](https://www.bilibili.com/read/readlist/rl1087225)和[反馈动态](https://www.bilibili.com/opus/1242656410972454920)聊聊。遇到算错的情况，附上一张能稳定复现的最小画布会帮很大忙。
+画布的机制覆盖还在持续补全，算出的结果适合用来辅助规划，最终还是建议以游戏内实测为准。如果你在使用时发现某条公式算得不对、某个交互不够顺手，或者希望加入新的计算场景，随时可以点网站右上角的「反馈与交流」，也可以到 [GitHub Issues](https://github.com/jadevo1ce/onicanvas/issues)、[GitHub Discussions](https://github.com/jadevo1ce/onicanvas/discussions)，或者去 B 站的[开发者专栏](https://www.bilibili.com/read/readlist/rl1087225)和[反馈动态](https://www.bilibili.com/opus/1281564747323408422)聊聊。遇到算错的情况，附上一张能稳定复现的最小画布会帮很大忙。
 
 ## 本地运行与部署
 
