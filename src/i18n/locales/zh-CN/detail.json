@@ -417,6 +417,18 @@
     "settlementEndpointHint": "只有同时连接来源和去处时，平衡断点和全部处理才生效。当前按跟随连接计算；已保存的设置会在连接两侧后生效。",
     "systemInterface": "系统接口",
     "systemInterfaceHint": "选择这个物质是否作为当前折叠系统的外部输入或外部输出；接口只声明方向，不固定数量",
+    "stockRunway": {
+      "title": "库存与供应周期",
+      "stockLabel": "现有库存",
+      "stockPlaceholder": "输入已有数量，留空清除",
+      "switchMassUnit": "点击切换 kg / 吨 单位",
+      "consumptionLabel": "每周期净消耗",
+      "cyclesLabel": "可维持供应",
+      "cyclesValue": "{{cycles}} 周期",
+      "unlimited": "无净消耗（可持续）",
+      "pending": "待求（请先完成求解）",
+      "hint": "按当前下游实际消耗推算库存能供应多少周期（已扣除图内其它生产者补给）。仅作估算展示，不改变画布供需关系。"
+    },
     "fixedInputAmount": "最多可用",
     "positiveAmountRequired": "请填写大于 0 的数量，原有条件未更改。若要移除数量限制，请选择“跟随连接”。",
     "fixedOutputAmount": "至少需要",

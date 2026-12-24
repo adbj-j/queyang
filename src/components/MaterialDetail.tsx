@@ -7,8 +7,9 @@ import { useTranslation } from 'react-i18next';
 import { findNodeDeep, useStore, type AppNode } from '../store';
 import { DEFAULT_BIONIC_CONFIG, defaultCritterConfigForProcess, defaultCritterPortsForProcess, processesProducing, processesConsuming, groupByEntity, processById, driverTransformsConsuming, driverTransformsProducing, driverTransformOutputs, eggConversionsOf, isEggConversion, type DriverTransform, type Process } from '../data/processes';
 import { nameOf, iconUrl, isPlantGrowthMaterial } from '../data/database';
-import { flowDisplayValue, flowLabel, flowUnitLabel } from '../units/flowPresentation';
+import { flowDisplayValue, flowLabel, flowUnitLabel, flowUnitWord } from '../units/flowPresentation';
 import { flowSourceDisplayValue } from '../units/flowPresentation';
+import { formatStockCycles, materialStockRunway, stockRunwayUnitKind } from '../utils/materialStockRunway';
 import {
   carnivorePlantPreyForMaterial,
   MIMIKA_PLANT_ID,
@@ -402,6 +403,7 @@ export function MaterialDetail({ nodeId, foldGroupPath = [], mobile = false, onC
   const setTemperatureChangeConfig = useStore((s) => s.setTemperatureChangeConfig);
   const addEggConversion = useStore((s) => s.addEggConversion);
   const setExternalPort = useStore((s) => s.setExternalPort);
+  const setMaterialStockAmount = useStore((s) => s.setMaterialStockAmount);
   const setMaterialSettlement = useStore((s) => s.setMaterialSettlement);
   const setMaterialTransport = useStore((s) => s.setMaterialTransport);
   const setFoldMaterialBoundary = useStore((s) => s.setFoldMaterialBoundary);
@@ -924,6 +926,9 @@ export function MaterialDetail({ nodeId, foldGroupPath = [], mobile = false, onC
         onSetSettlement={(mode) => runPlacementAction(() => setMaterialSettlement(nodeId, mode))}
         onSet={(port) => runPlacementAction(() => setSettlement(port))}
         onFixedValueCommit={mobile ? onClose : undefined} />
+      <StockRunwaySection nodeId={nodeId} matId={matId} stockAmount={materialNodeData?.stockAmount}
+        pending={quantityPending || quantityBlocked || solveDirty}
+        onSetStock={(amount) => setMaterialStockAmount(nodeId, amount)} />
       <TransportSection matId={matId} itemMaterial={itemMaterial} phase={phase} transport={transportConfig} channelUsage={logisticsChannelUsage}
         onSet={(transport) => runPlacementAction(() => setMaterialTransport(nodeId, transport))} />
       <SideSection io="in" cands={inputCands} expandedKey={open} onToggle={setOpen} addDriver={addDriver} onActionComplete={mobile ? onClose : undefined} />
@@ -1395,6 +1400,90 @@ function ExternalSection({ matId, port, settlement, settlementIntermediate = tru
           {t('material.surplus.issues.must-use-conflict')}
         </p>
       )}
+    </section>
+  );
+}
+
+/** 可选「已有库存 → 可维持供应周期」估算。纯派生展示，不修改外部端口或触发重新求解。 */
+function StockRunwaySection({ nodeId, matId, stockAmount, pending, onSetStock }: {
+  nodeId: string;
+  matId: string;
+  stockAmount?: number;
+  pending: boolean;
+  onSetStock: (amount: number | undefined) => void;
+}) {
+  useUnitPreferences();
+  const { t } = useTranslation('detail');
+  const edges = useStore((s) => s.edges);
+  const traceEdges = useStore((s) => s.solveTrace.edges);
+  const externalOutputGs = useStore((s) => s.balance.find((entry) => entry.nodeId === nodeId)?.externalOutput);
+  const [massScale, setMassScale] = useState<'kg' | 't'>('kg');
+  const [invalidStock, setInvalidStock] = useState(false);
+  const unitKind = stockRunwayUnitKind(matId);
+  if (!unitKind) return null;
+
+  const isKg = unitKind === 'kg';
+  const factor = isKg && massScale === 't' ? 1000 : 1;
+  const unitLabel = isKg && massScale === 't' ? 't' : flowUnitWord(matId);
+  const fieldValue = stockAmount != null && Number.isFinite(stockAmount)
+    ? Number((stockAmount / factor).toPrecision(10))
+    : '';
+  const runway = materialStockRunway({
+    nodeId,
+    materialId: matId,
+    stockAmount,
+    edges,
+    traceEdges,
+    externalOutputGs,
+    pending,
+  });
+
+  const commitStock = (raw: string) => {
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      setInvalidStock(false);
+      onSetStock(undefined);
+      return;
+    }
+    const parsed = Number(trimmed);
+    if (!Number.isFinite(parsed) || parsed <= 0) {
+      setInvalidStock(true);
+      return;
+    }
+    setInvalidStock(false);
+    onSetStock(parsed * factor);
+  };
+
+  const unitControl = isKg ? (
+    <button type="button" className="cursor-pointer underline decoration-dotted underline-offset-2"
+      title={t('material.stockRunway.switchMassUnit')}
+      onClick={() => { setMassScale((prev) => (prev === 'kg' ? 't' : 'kg')); setInvalidStock(false); }}>
+      {unitLabel}
+    </button>
+  ) : unitLabel;
+
+  const resultValue = runway.status === 'ok'
+    ? t('material.stockRunway.cyclesValue', { cycles: formatStockCycles(runway.cycles ?? 0, 2) })
+    : runway.status === 'no-consumption'
+      ? t('material.stockRunway.unlimited')
+      : t('material.stockRunway.pending');
+
+  return (
+    <section className="mb-3 flex flex-col gap-2.5" data-material-stock-runway>
+      <div className="text-xs font-bold text-ink">{t('material.stockRunway.title')}</div>
+      <OneCardSettingRow label={t('material.stockRunway.stockLabel')} labelClassName="text-xs font-bold text-ink">
+        <DraftNumberUnitField key={`${nodeId}:${stockAmount ?? 'empty'}:${massScale}`} min={0} unit={unitControl}
+          value={fieldValue} placeholder={t('material.stockRunway.stockPlaceholder')} onCommit={commitStock} />
+      </OneCardSettingRow>
+      {invalidStock && <p role="alert" className="text-xs text-danger">{t('material.positiveAmountRequired')}</p>}
+      {stockAmount != null && stockAmount > 0 && (
+        <MetricRows rows={[
+          { label: t('material.stockRunway.consumptionLabel'), value: flowLabel(matId, runway.netConsumptionGs) },
+          { label: t('material.stockRunway.cyclesLabel'), value: resultValue,
+            tone: runway.status === 'ok' ? 'positive' : 'default' },
+        ]} />
+      )}
+      <p className="text-[11px] leading-5 text-ink-soft">{t('material.stockRunway.hint')}</p>
     </section>
   );
 }

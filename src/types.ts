@@ -132,6 +132,9 @@ export type MaterialSettlement = 'normal' | 'breakpoint' | 'all';
 export type MaterialNodeData = {
   kind: 'material';
   materialId: string;
+  /** 可选：当前已有库存总量，单位为 flowUnitWord(materialId) 对应的非时间单位（kg / kcal / 个等）。
+   *  仅用于推算「库存可维持多少供应周期」，不参与稳态供需求解，不影响现有 pin/balance 规则。 */
+  stockAmount?: number;
   /** 纯名称测试物质。materialId 是稳定求解身份，name 只负责展示；改名不会断开连线。 */
   testMaterial?: TestMaterialConfig;
   /**

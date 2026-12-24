@@ -2087,6 +2087,8 @@ interface AppState {
   setRecipeOrder: (procNodeId: string, recipeIds: string[]) => void;
   /** 设物质节点的对外开口 externalPort：{mode:'pin',value}(带符号净值,负=输入/正=输出) / {mode:'balance'} / null 清除。会触发求解 */
   setExternalPort: (materialNodeId: string, port: MaterialExternalPort | null, preserveSettlement?: boolean) => void;
+  /** 设置物质节点的已有库存总量（kg/kcal/个等单位词）；undefined/非正数清除。只影响派生供应周期，不触发求解。 */
+  setMaterialStockAmount: (materialNodeId: string, stockAmount: number | undefined) => void;
   setMaterialSurplusPolicy: (materialNodeId: string, policy: MaterialSurplusPolicy | null) => void;
   setMaterialSettlement: (materialNodeId: string, mode: MaterialSettlement) => void;
   /** 送入节点 → 虚拟池 → 取出节点；无送入端时池自动输入，已有送入端时守恒。 */
@@ -8323,6 +8325,16 @@ export const useStore = create<AppState>()(persist(
       edges: synced.edges,
     });
     get().solve();
+  },
+
+  setMaterialStockAmount: (materialNodeId, stockAmount) => {
+    const valid = stockAmount != null && Number.isFinite(stockAmount) && stockAmount > 0 ? stockAmount : undefined;
+    const nextNodes = mapNodesDeep(get().nodes, (n) =>
+      n.id === materialNodeId && n.data.kind === 'material'
+        ? { ...n, data: { ...n.data, stockAmount: valid } }
+        : n,
+    );
+    set({ nodes: nextNodes });
   },
 
   setMaterialTransport: (materialNodeId, transport) => {

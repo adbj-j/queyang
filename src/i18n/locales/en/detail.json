@@ -426,6 +426,18 @@
     "settlementEndpointHint": "Balance Breakpoint and Process All apply only when both a source and a destination are connected. This endpoint follows its connections; saved handling takes effect when both sides are connected.",
     "systemInterface": "System Interface",
     "systemInterfaceHint": "Choose whether this material is an external input or output of the current folded system. The interface declares direction without fixing an amount.",
+    "stockRunway": {
+      "title": "Stock & Supply Runway",
+      "stockLabel": "Current stock",
+      "stockPlaceholder": "Amount on hand (blank to clear)",
+      "switchMassUnit": "Click to switch kg / t unit",
+      "consumptionLabel": "Net consumption",
+      "cyclesLabel": "Supply duration",
+      "cyclesValue": "{{cycles}} cycles",
+      "unlimited": "No net drain (sustainable)",
+      "pending": "Pending (solve first)",
+      "hint": "Estimates how many cycles current stock lasts from solved downstream consumption (after local production credit). Display only; does not change graph supply or demand."
+    },
     "fixedInputAmount": "Available limit",
     "positiveAmountRequired": "Enter an amount greater than 0. Existing conditions are unchanged. To remove the limit, select “Follow connections”.",
     "fixedOutputAmount": "At least needed",

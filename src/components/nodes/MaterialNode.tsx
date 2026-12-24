@@ -19,6 +19,7 @@ import { normalizeTransportData } from '../../transportGraph';
 import { activeExternalFlowDirection } from '../../materialInterfaces';
 import { materialExternalPortPresentation } from '../../utils/materialExternalPortPresentation';
 import { materialQuantityPresentation } from '../../utils/materialQuantityPresentation';
+import { formatStockCycles, materialStockRunway, stockRunwayUnitKind } from '../../utils/materialStockRunway';
 import { materialSettlementContext } from '../../utils/materialSettlementContext';
 import { materialNodeDisplayName } from '../../data/itemMaterialDisplay';
 import { officialGameName } from '../../i18n/game';
@@ -131,6 +132,25 @@ export function MaterialNode({ id, data, selected }: NodeProps) {
   const tempClass = temperaturePresentation.visible
     ? temperatureToneClass[temperaturePresentation.tone]
     : temperatureToneClass.pending;
+  const traceEdges = useStore((s) => s.solveTrace.edges);
+  const stockRunway = stockRunwayUnitKind(d.materialId) ? materialStockRunway({
+    nodeId: id,
+    materialId: d.materialId,
+    stockAmount: d.stockAmount,
+    edges: temperatureEdges,
+    traceEdges,
+    externalOutputGs: entry?.externalOutput,
+    pending: transportSolvePending || resultBlocked || undet,
+  }) : undefined;
+  const stockBadgeText = !stockRunway || d.stockAmount == null || d.stockAmount <= 0
+    ? undefined
+    : stockRunway.status === 'ok'
+      ? t('material.stockRunway.badge', { cycles: formatStockCycles(stockRunway.cycles ?? 0) })
+      : stockRunway.status === 'no-consumption'
+        ? t('material.stockRunway.badgeNoConsumption')
+        : stockRunway.status === 'pending'
+          ? t('material.stockRunway.badgePending')
+          : undefined;
   const mainIcon = !isTestMaterial ? (
     <img src={materialIconSrc} alt="" className="oni-mat-icon h-9 w-9 shrink-0 object-contain"
       onError={(e) => (e.currentTarget.style.display = 'none')} />
@@ -371,6 +391,10 @@ export function MaterialNode({ id, data, selected }: NodeProps) {
               data-material-surplus-issue={surplusIssue.reason}>{t('material.surplus.mustUseConflict')}</span>
           )}
           {tempLabel && <span className={`mt-0.5 whitespace-nowrap text-[13px] font-black leading-none ${tempClass}`} style={tempHalo}>{tempLabel}</span>}
+          {stockBadgeText && (
+            <span className="mt-0.5 whitespace-nowrap text-[11px] font-bold leading-tight text-accent"
+              data-material-stock-badge={stockRunway?.status} style={halo}>{stockBadgeText}</span>
+          )}
           {transportRole == null && transportBadge}
         </div>
         {/* 中间物质的各路流量统一由相邻边标签表达；节点本体只显示物质与温度状态。 */}

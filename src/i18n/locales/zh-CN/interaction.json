@@ -129,6 +129,11 @@
       "unusedSupply": "未取用",
       "pending": "实际量待求",
       "result": "计算结果"
+    },
+    "stockRunway": {
+      "badge": "库存可撑 {{cycles}} 周期",
+      "badgeNoConsumption": "库存无净消耗",
+      "badgePending": "库存周期待求"
     }
   },
   "fold": {

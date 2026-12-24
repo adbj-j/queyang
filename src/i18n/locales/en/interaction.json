@@ -129,6 +129,11 @@
       "unusedSupply": "Not taken",
       "pending": "Awaiting result",
       "result": "Calculated result"
+    },
+    "stockRunway": {
+      "badge": "Stock lasts {{cycles}} cycles",
+      "badgeNoConsumption": "No stock drain",
+      "badgePending": "Stock cycles pending"
     }
   },
   "fold": {

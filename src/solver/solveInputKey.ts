@@ -12,6 +12,10 @@ export function solveInputKey(graph: SystemSourceGraph): string {
     const { nameMode: _nameMode, ...origin } = systemOrigin ?? {};
     return { ...settings, ...(systemOrigin ? { systemOrigin: origin } : {}) };
   };
+  const materialSettings = (data: Extract<SystemSourceGraph['nodes'][number]['data'], { kind: 'material' }>) => {
+    const { stockAmount: _stockAmount, ...settings } = data;
+    return settings;
+  };
   const model = (scope: SystemSourceGraph): unknown => ({
     nodes: scope.nodes.map((node) => ({
       id: node.id,
@@ -23,7 +27,7 @@ export function solveInputKey(graph: SystemSourceGraph): string {
             ports: node.data.implementation.ports.map(({ position: _position, ...port }) => port),
           },
         }
-        : node.data,
+        : node.data.kind === 'material' ? materialSettings(node.data) : node.data,
     })).sort((a, b) => a.id.localeCompare(b.id)),
     edges: scope.edges.map((edge) => {
       const { label: _displayLabel, ...data } = edge.data ?? {};
