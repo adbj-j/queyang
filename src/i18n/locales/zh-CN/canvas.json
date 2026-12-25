@@ -67,7 +67,6 @@
     "exportingPng": "正在导出 PNG",
     "copyScreenshot": "复制截图到剪贴板",
     "copyingScreenshot": "正在复制截图",
-    "developerColumn": "开发者专栏",
     "clear": "清空画布",
     "clearConfirm": "清空画布？将删除当前所有节点与连线（已保存的文件不受影响）。"
   },

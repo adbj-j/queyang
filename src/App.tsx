@@ -341,9 +341,6 @@ export default function App() {
           <ToolBar />
           <CanvasMenu
             onOpenCanvas={openCanvasFile}
-            onOpenDocumentation={openDocumentation}
-            onOpenHelp={() => setHelpOpen(true)}
-            onOpenFeedback={() => setFeedbackOpen(true)}
             onOpenShare={() => setShareOpen(true)}
             onOpenSettings={() => setSettingsOpen(true)}
           />

@@ -69,7 +69,6 @@
     "exportingPng": "Exporting PNG",
     "copyScreenshot": "Copy Screenshot",
     "copyingScreenshot": "Copying Screenshot",
-    "developerColumn": "Developer Column",
     "clear": "Clear Canvas",
     "clearConfirm": "Clear the canvas? This will delete every node and connection. Saved files will not be affected."
   },

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { getViewportForBounds, useReactFlow, type ReactFlowInstance } from '@xyflow/react';
 import { toSvg } from 'html-to-image';
 import { useTranslation } from 'react-i18next';
-import { BILIBILI_DEVELOPER_COLUMN_URL } from '../externalLinks';
 import { LOCALE_AUTONYMS } from '../i18n';
 import { useStore, type AppNode } from '../store';
 import { LanguageIcon } from './CanvasMenuIcons';
@@ -684,27 +683,17 @@ const ic = {
   save: <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M8 2v8m0 0L5 7m3 3 3-3" strokeLinecap="round" strokeLinejoin="round" /><path d="M2.5 11.5v1A1.5 1.5 0 0 0 4 14h8a1.5 1.5 0 0 0 1.5-1.5v-1" strokeLinecap="round" /></svg>,
   image: <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3.5 3h9A1.5 1.5 0 0 1 14 4.5v7a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5v-7A1.5 1.5 0 0 1 3.5 3z" strokeLinejoin="round" /><path d="M4 11l2.2-2.4 1.6 1.6L10 7.5l2 3.5" strokeLinecap="round" strokeLinejoin="round" /><circle cx="6" cy="5.8" r=".8" fill="currentColor" stroke="none" /></svg>,
   copyImage: <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4"><rect x="5" y="4" width="8" height="9" rx="1" /><path d="M3 11H2.8A.8.8 0 0 1 2 10.2V2.8A.8.8 0 0 1 2.8 2h6.4a.8.8 0 0 1 .8.8V3" strokeLinecap="round" /><path d="m6.5 11 2-2 1.5 1.5 1.5-2 1.5 2" strokeLinecap="round" strokeLinejoin="round" /></svg>,
-  feedback: <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3.5 2.5h9A1.5 1.5 0 0 1 14 4v5.5a1.5 1.5 0 0 1-1.5 1.5H7l-3.5 2.5V11A1.5 1.5 0 0 1 2 9.5V4a1.5 1.5 0 0 1 1.5-1.5Z" strokeLinejoin="round" /><path d="M5 5.5h6M5 8h4" strokeLinecap="round" /></svg>,
-  developerColumn: <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="m5.25 2 2.75 2 2.75-2" strokeLinecap="round" strokeLinejoin="round" /><rect x="2" y="4" width="12" height="9" rx="1.5" /><path d="M5.25 7v3M10.75 7v3M5.25 8.5h5.5" strokeLinecap="round" /></svg>,
   language: <LanguageIcon />,
   settings: <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="8" cy="8" r="2.2" /><path d="M6.9 2.3h2.2l.35 1.45c.35.14.68.33.98.56l1.42-.43 1.1 1.9-1.08 1.02c.03.2.04.4.04.6s-.01.4-.04.6l1.08 1.02-1.1 1.9-1.42-.43c-.3.23-.63.42-.98.56L9.1 13.7H6.9l-.35-1.45a5.2 5.2 0 0 1-.98-.56l-1.42.43-1.1-1.9L4.13 9.2a4 4 0 0 1 0-1.2L3.05 6.98l1.1-1.9 1.42.43c.3-.23.63-.42.98-.56z" strokeLinejoin="round" /></svg>,
-  documentation: <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3 2.5h6.5L13 6v7.5H3z" strokeLinejoin="round" /><path d="M9.5 2.5V6H13M5.5 8.5h5M5.5 11h4" strokeLinecap="round" strokeLinejoin="round" /></svg>,
-  help: <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="8" cy="8" r="6" /><path d="M6.35 6.45a1.75 1.75 0 0 1 3.4.6c0 1.3-1.75 1.45-1.75 2.55" strokeLinecap="round" /><circle cx="8" cy="11.75" r=".55" fill="currentColor" stroke="none" /></svg>,
   trash: <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.5 8a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1l.5-8" strokeLinecap="round" strokeLinejoin="round" /></svg>,
 };
 
 export function CanvasMenu({
   onOpenCanvas,
-  onOpenDocumentation,
-  onOpenHelp,
-  onOpenFeedback,
   onOpenShare,
   onOpenSettings,
 }: {
   onOpenCanvas: () => void;
-  onOpenDocumentation: () => void;
-  onOpenHelp: () => void;
-  onOpenFeedback: () => void;
   onOpenShare: () => void;
   onOpenSettings: () => void;
 }) {
@@ -820,22 +809,6 @@ export function CanvasMenu({
   };
   const doUndo = () => { undo(); setOpen(false); };
   const doRedo = () => { redo(); setOpen(false); };
-  const doOpenFeedback = () => {
-    setOpen(false);
-    onOpenFeedback();
-  };
-  const doOpenDeveloperColumn = () => {
-    setOpen(false);
-    window.open(BILIBILI_DEVELOPER_COLUMN_URL, '_blank', 'noopener,noreferrer');
-  };
-  const doOpenHelp = () => {
-    setOpen(false);
-    onOpenHelp();
-  };
-  const doOpenDocumentation = () => {
-    setOpen(false);
-    onOpenDocumentation();
-  };
   const doOpenShare = () => {
     setOpen(false);
     onOpenShare();
@@ -886,10 +859,6 @@ export function CanvasMenu({
           <MenuItem icon={<ThemeMenuIcon preference={themePreference} />} label={tSettings('theme.title')} themeCurrent={currentTheme} onClick={doOpenSettings} />
           <MenuItem icon={ic.language} label={tSettings('language.title')} languageCurrent={currentLanguage} onClick={doOpenSettings} />
           <MenuItem icon={ic.settings} label={tCommon('actions.settings')} onClick={doOpenSettings} />
-          <MenuItem icon={ic.documentation} label={tCommon('actions.documentation')} onClick={doOpenDocumentation} />
-          <MenuItem icon={ic.help} label={tCommon('actions.help')} hint="?" onClick={doOpenHelp} />
-          <MenuItem icon={ic.developerColumn} label={tCanvas('menu.developerColumn')} onClick={doOpenDeveloperColumn} />
-          <MenuItem icon={ic.feedback} label={tCommon('actions.feedback')} onClick={doOpenFeedback} />
           <div className="my-1 border-t border-divider" />
           <MenuItem icon={ic.trash} label={tCanvas('menu.clear')} onClick={doClear} danger />
         </div>
