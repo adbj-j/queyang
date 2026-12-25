@@ -58,14 +58,6 @@
     "description": "Rendering stopped to prevent the error from spreading. Reload the page, or clear the active cache and start with a blank canvas if the problem continues.",
     "details": "Error Details"
   },
-  "openSourceNotice": {
-    "title": "ONI Canvas is now open source",
-    "intro": "The source code is now open source. The canvas is still evolving, so it is worth double-checking tricky builds in-game—if you spot a wrong number, have an idea, or want to help with formulas or translations, feel free to open an issue or contribute on GitHub.",
-    "starPitch": "If you would like to see this project continue to grow, consider giving it a Star.",
-    "license": "Original code is licensed under AGPL-3.0-only. Game names and assets belong to Klei and their respective owners.",
-    "starAction": "Give a Star",
-    "enter": "Enter Canvas"
-  },
   "help": {
     "title": "Help",
     "close": "Close help",
